@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Poker Performance">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Poker Performance</title>
+<style>
+:root{--bg:#101820;--panel:#192630;--panel2:#202f3a;--line:#30414d;--text:#f3f6f8;--muted:#9eafb9;--green:#65d6a0;--red:#ff7d83;--gold:#e7b96b;--blue:#83b9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);font-size:15px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:18px 15px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 20px}.brand{font-weight:850;letter-spacing:.5px;font-size:19px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:4px}.spade{color:var(--green);font-size:23px}
+.pill{border:1px solid #3a6958;color:var(--green);border-radius:20px;padding:6px 10px;font-size:11px}
+h2{font-size:19px;margin:20px 0 12px}h3{font-size:15px;margin:0 0 12px}
+.muted,.sub{color:var(--muted)}.sub{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}
+.metric-label{font-size:11px;color:var(--muted);margin-bottom:7px}.metric{font-size:25px;font-weight:800;letter-spacing:-.5px}.positive{color:var(--green)}.negative{color:var(--red)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}.section-head h2{margin:0}
+.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--green);color:#102019;font-weight:750}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:#49282d;color:#ffd9dc}.btn.small{padding:8px 11px;font-size:12px}
+.tabs{display:flex;gap:7px;background:var(--panel);padding:5px;border-radius:13px;margin:16px 0}.tabs button{flex:1;border:0;border-radius:9px;padding:10px 5px;color:var(--muted);background:transparent;font-size:13px}.tabs button.active{background:var(--panel2);color:var(--text);font-weight:700}
+.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#111d25ed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.bottom-inner{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav{border:0;background:transparent;color:var(--muted);padding:7px 2px;border-radius:10px;font-size:11px}.nav span{display:block;font-size:19px;margin-bottom:4px}.nav.active{background:var(--panel2);color:var(--green)}
+.view{display:none}.view.active{display:block}
+.chart{width:100%;height:190px;display:block}.chart-wrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted)}
+input,select,textarea{width:100%;background:#101a22;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none;min-width:0}textarea{min-height:95px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.segment{display:flex;gap:7px}.segment button{flex:1;padding:10px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:10px}.segment button.active{border-color:var(--green);color:var(--green);background:#1d382f}
+.list{display:flex;flex-direction:column;gap:9px}.item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px}.itemtop{display:flex;justify-content:space-between;gap:12px}.itemtitle{font-weight:750}.itemmeta{font-size:12px;color:var(--muted);margin-top:5px}.itemprofit{font-weight:800;white-space:nowrap}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;border:1px dashed var(--line);border-radius:14px}
+.note{border-right:3px solid var(--gold)}.tag{font-size:10px;color:var(--gold);background:#403722;padding:4px 7px;border-radius:20px;display:inline-block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.notice{background:#24352f;border:1px solid #3d6655;border-radius:12px;padding:11px;color:#c7f4df;font-size:12px;line-height:1.5}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.hidden{display:none!important}
+@media(min-width:600px){.app{padding-top:28px}.metric{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><span class="spade">♠</span> POKER PERFORMANCE<small>PERSONAL POKER TRACKER</small></div><span class="pill">LOCAL · ₪ ILS</span></header>
+
+<section id="home" class="view active">
+ <div class="grid">
+  <div class="card"><div class="metric-label">רווח / הפסד כולל</div><div id="totalProfit" class="metric">₪0</div><div class="sub">טורנירים + קאש</div></div>
+  <div class="card"><div class="metric-label">משחקים מתועדים</div><div id="totalSessions" class="metric">0</div><div class="sub">כל הסשנים</div></div>
+  <div class="card"><div class="metric-label">ROI טורנירים</div><div id="roi" class="metric">—</div><div class="sub">תשואה על השקעה</div></div>
+  <div class="card"><div class="metric-label">קאש BB / שעה</div><div id="bbHour" class="metric">—</div><div class="sub">משוקלל לפי שעות</div></div>
+ </div>
+ <div class="section-head"><h2>התקדמות לאורך זמן</h2><span class="sub">רווח מצטבר · ₪</span></div>
+ <div class="chart-wrap"><canvas id="profitChart" class="chart"></canvas><div id="chartEmpty" class="sub">הוסף משחקים כדי לראות את גרף ההתקדמות שלך.</div></div>
+ <div class="section-head"><h2>ביצועים לפי סוג משחק</h2></div>
+ <div class="grid">
+  <div class="card"><div class="metric-label">רווח מטורנירים</div><div id="tProfit" class="metric">₪0</div><div id="tCount" class="sub">0 טורנירים</div></div>
+  <div class="card"><div class="metric-label">רווח מקאש</div><div id="cProfit" class="metric">₪0</div><div id="cCount" class="sub">0 סשנים</div></div>
+ </div>
+ <div class="section-head"><h2>פעילות אחרונה</h2><button class="btn secondary small" onclick="showView('history')">לכל המשחקים</button></div>
+ <div id="recentList" class="list"></div>
+</section>
+
+<section id="add" class="view">
+ <h2 id="formHeading">הוספת משחק</h2>
+ <div class="segment" style="margin-bottom:14px"><button id="typeTournament" class="active" onclick="setType('tournament')">♜ טורניר</button><button id="typeCash" onclick="setType('cash')">♣ קאש</button></div>
+ <form id="sessionForm" class="card">
+  <div class="formgrid">
+   <div class="field"><label>תאריך</label><input id="date" type="date" required></div>
+   <div class="field"><label>מיקום / קזינו</label><input id="venue" placeholder="לדוגמה: King's Prague"></div>
+   <div class="field full"><label>שם המשחק / הטורניר</label><input id="gameName" placeholder="שם הטורניר או תיאור הסשן"></div>
+   <div id="tournamentFields" class="field full">
+    <div class="formgrid">
+     <div class="field"><label>עלות לכניסה (₪)</label><input id="buyin" type="number" min="0" step="0.01" placeholder="0"></div>
+     <div class="field"><label>מספר כניסות כולל</label><input id="entries" type="number" min="1" step="1" value="1"></div>
+     <div class="field"><label>זכייה (₪)</label><input id="prize" type="number" min="0" step="0.01" placeholder="0"></div>
+     <div class="field"><label>מקום סיום</label><input id="place" placeholder="למשל 12"></div>
+     <div class="field"><label>מספר משתתפים</label><input id="players" type="number" min="0" placeholder="0"></div>
+    </div>
+   </div>
+   <div id="cashFields" class="field full hidden">
+    <div class="formgrid">
+     <div class="field"><label>בליינדים</label><input id="blinds" placeholder="1/2" value="1/2"></div>
+     <div class="field"><label>סכום כניסה כולל (₪)</label><input id="cashBuyin" type="number" min="0" step="0.01" placeholder="0"></div>
+     <div class="field"><label>סכום יציאה (₪)</label><input id="cashout" type="number" min="0" step="0.01" placeholder="0"></div>
+     <div class="field"><label>משך משחק (שעות)</label><input id="hours" type="number" min="0" step="0.25" placeholder="למשל 4.5"></div>
+    </div>
+   </div>
+   <div class="field full"><label>הערות / תובנות מהמשחק</label><textarea id="sessionNote" placeholder="מה עבד טוב? מה כדאי לשפר? ידיים מעניינות?"></textarea></div>
+  </div>
+  <div id="liveCalc" class="notice" style="margin-top:13px">הרווח או ההפסד יחושבו אוטומטית לפי הנתונים שתזין.</div>
+  <div class="actions"><button id="submitSession" class="btn" type="submit" style="flex:1">שמור משחק</button><button class="btn secondary" type="reset" onclick="setTimeout(resetForm,0)">נקה</button><button id="cancelEdit" class="btn secondary hidden" type="button" onclick="cancelEdit()">ביטול עריכה</button></div>
+ </form>
+</section>
+
+<section id="history" class="view">
+ <div class="section-head"><h2>היסטוריית משחקים</h2><span id="historyCount" class="sub">0 משחקים</span></div>
+ <div class="filters">
+  <select id="filterType" onchange="renderHistory()"><option value="all">כל סוגי המשחקים</option><option value="tournament">טורנירים</option><option value="cash">קאש</option></select>
+  <select id="filterVenue" onchange="renderHistory()"><option value="all">כל המקומות</option></select>
+  <input id="filterFrom" type="date" aria-label="מתאריך" onchange="renderHistory()">
+  <input id="filterTo" type="date" aria-label="עד תאריך" onchange="renderHistory()">
+ </div>
+ <div class="field"><label>חיפוש חופשי</label><input id="searchText" placeholder="שם משחק, קזינו, בליינדים..." oninput="renderHistory()"></div>
+ <div id="historyList" class="list" style="margin-top:12px"></div>
+</section>
+
+<section id="notes" class="view">
+ <h2>יומן תובנות</h2>
+ <div class="card">
+  <form id="noteForm">
+   <div class="formgrid">
+    <div class="field"><label>סוג תובנה</label><select id="noteCategory"><option>תובנה</option><option>טעות שחוזרת</option><option>החלטה טובה</option><option>מטרה לאימון</option><option>יריב / שחקן</option><option>אחר</option></select></div>
+    <div class="field"><label>תאריך</label><input id="noteDate" type="date" required></div>
+    <div class="field full"><label>קישור למשחק (אופציונלי)</label><select id="linkedSession"><option value="">ללא קישור</option></select></div>
+    <div class="field full"><label>התובנה שלך</label><textarea id="noteText" required placeholder="כתוב כאן מסקנה, יד מעניינת או משהו לעבוד עליו..."></textarea></div>
+   </div>
+   <button class="btn" type="submit" style="width:100%;margin-top:12px">שמור תובנה</button>
+  </form>
+ </div>
+ <div class="section-head"><h2>התובנות שלי</h2><span class="sub">כולל הערות מקושרות</span></div>
+ <div id="notesList" class="list"></div>
+</section>
+
+<section id="settings" class="view">
+ <h2>הגדרות וגיבוי</h2>
+ <div class="card">
+  <h3>נתונים וגיבויים</h3>
+  <p class="sub">הנתונים נשמרים בדפדפן במכשיר הזה בלבד. מומלץ לייצא גיבוי באופן קבוע.</p>
+  <div class="actions"><button class="btn" onclick="exportData()">ייצוא גיבוי JSON</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">ייבוא גיבוי</button><input id="importFile" class="hidden" type="file" accept="application/json" onchange="importData(event)"></div>
+  <hr>
+  <button class="btn danger" onclick="clearData()">מחיקת כל הנתונים</button>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3>הגדרות מדידה</h3>
+  <div class="field"><label>גודל ה-Big Blind בשקלים לצורך BB/hour</label><input id="bbValue" type="number" min="0.01" step="0.01" value="2"></div>
+  <p class="sub">אפשר לשנות את גודל ה-BB לכל סשן קאש בעתיד. כרגע המדד משתמש בערך הזה לכל הסשנים ללא ערך BB ייעודי.</p>
+  <button class="btn secondary" onclick="saveSettings()" style="margin-top:10px">שמור הגדרות</button>
+ </div>
+ <p class="sub" style="margin-top:16px">Poker Performance · גרסה ראשונית · אחסון מקומי</p>
+</section>
+</div>
+
+<nav class="bottom"><div class="bottom-inner">
+ <button class="nav active" data-view="home" onclick="showView('home')"><span>⌂</span>ראשי</button>
+ <button class="nav" data-view="history" onclick="showView('history')"><span>▤</span>משחקים</button>
+ <button class="nav" data-view="add" onclick="showView('add')"><span>＋</span>הוספה</button>
+ <button class="nav" data-view="notes" onclick="showView('notes')"><span>✎</span>תובנות</button>
+ <button class="nav" data-view="settings" onclick="showView('settings')"><span>⚙</span>גיבוי</button>
+</div></nav>
+<script>
+const KEY='pokerPerformanceDataV1', SETTINGS='pokerPerformanceSettingsV1';
+let sessions=[], notes=[], type='tournament', editingId=null;
+const $=id=>document.getElementById(id);
+const money=n=>'₪'+Number(n||0).toLocaleString('he-IL',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');sessions=d.sessions||[];notes=d.notes||[]}catch(e){sessions=[];notes=[]}try{$('bbValue').value=JSON.parse(localStorage.getItem(SETTINGS)||'{"bb":2}').bb||2}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify({sessions,notes}))}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='home')renderHome();if(v==='history')renderHistory();if(v==='notes')renderNotes();if(v==='add')updateCalc();window.scrollTo(0,0)}
+function setType(t){type=t;$('typeTournament').classList.toggle('active',t==='tournament');$('typeCash').classList.toggle('active',t==='cash');$('tournamentFields').classList.toggle('hidden',t!=='tournament');$('cashFields').classList.toggle('hidden',t!=='cash');updateCalc()}
+function resetForm(){$('date').value=new Date().toISOString().slice(0,10);$('entries').value=1;$('blinds').value='1/2';updateCalc()}
+function val(id){return $(id).value}
+function updateCalc(){let p=0;if(type==='tournament')p=Number(val('prize')||0)-Number(val('buyin')||0)*Number(val('entries')||1);else p=Number(val('cashout')||0)-Number(val('cashBuyin')||0);$('liveCalc').textContent='רווח / הפסד משוער: '+money(p)}
+['buyin','entries','prize','cashBuyin','cashout'].forEach(id=>$(id).addEventListener('input',updateCalc));
+$('sessionForm').addEventListener('submit',e=>{e.preventDefault();let s={id:editingId||crypto.randomUUID(),type,date:val('date'),venue:val('venue').trim(),name:val('gameName').trim(),note:val('sessionNote').trim()};if(type==='tournament'){s.buyin=Number(val('buyin')||0);s.entries=Math.max(1,Number(val('entries')||1));s.investment=s.buyin*s.entries;s.prize=Number(val('prize')||0);s.profit=s.prize-s.investment;s.place=val('place');s.players=Number(val('players')||0)}else{s.blinds=val('blinds').trim();s.buyin=Number(val('cashBuyin')||0);s.cashout=Number(val('cashout')||0);s.hours=Number(val('hours')||0);s.profit=s.cashout-s.buyin;let parts=s.blinds.split('/');s.bb=parts.length>1?Number(parts[1]):Number(parts[0])||Number($('bbValue').value)||2;s.bbHour=s.hours>0&&s.bb>0?s.profit/s.bb/s.hours:null}if(editingId){sessions=sessions.map(old=>old.id===editingId?s:old)}else{sessions.push(s)}const wasEditing=!!editingId;save();editingId=null;e.target.reset();setType('tournament');resetForm();$('formHeading').textContent='הוספת משחק';$('submitSession').textContent='שמור משחק';$('cancelEdit').classList.add('hidden');renderAll();showView('home');alert(wasEditing?'המשחק עודכן בהצלחה':'המשחק נשמר בהצלחה')});
+function signed(n){return (n>=0?'+':'−')+money(Math.abs(n))}
+function itemHTML(s){let title=s.name|| (s.type==='cash'?'משחק קאש':'טורניר');let detail=[s.date,s.venue,s.type==='cash'?'בליינדים '+s.blinds:'כניסות: '+s.entries].filter(Boolean).join(' · ');return `<div class="item"><div class="itemtop"><div><div class="itemtitle">${esc(title)}</div><div class="itemmeta">${esc(detail)}</div></div><div class="itemprofit ${s.profit>=0?'positive':'negative'}">${signed(s.profit)}</div></div><div class="itemmeta">${s.type==='cash'?`כניסה ${money(s.buyin)} · יציאה ${money(s.cashout)} · ${s.hours||0} שעות`:`השקעה ${money(s.investment)} · זכייה ${money(s.prize)}${s.place?' · מקום '+esc(s.place):''}`}</div>${s.note?`<div class="itemmeta" style="margin-top:9px">✎ ${esc(s.note)}</div>`:''}<div class="actions"><button class="btn secondary small" onclick="editSession('${s.id}')">ערוך</button><button class="btn secondary small" onclick="editNoteFor('${s.id}')">הוסף תובנה</button><button class="btn danger small" onclick="deleteSession('${s.id}')">מחק</button></div></div>`}
+function renderHome(){let t=sessions.filter(s=>s.type==='tournament'),c=sessions.filter(s=>s.type==='cash'),tp=t.reduce((a,s)=>a+s.profit,0),cp=c.reduce((a,s)=>a+s.profit,0),inv=t.reduce((a,s)=>a+s.investment,0),roi=inv?tp/inv*100:null;let hrs=c.reduce((a,s)=>a+(s.hours||0),0),bbh=hrs?c.reduce((a,s)=>a+(s.profit/(s.bb||2)),0)/hrs:null;setMetric('totalProfit',tp,true);$('totalSessions').textContent=sessions.length;setMetric('tProfit',tp,true);setMetric('cProfit',cp,true);$('tCount').textContent=t.length+' טורנירים';$('cCount').textContent=c.length+' סשנים';$('roi').textContent=roi===null?'—':roi.toFixed(1)+'%';$('bbHour').textContent=bbh===null?'—':bbh.toFixed(2);$('recentList').innerHTML=sessions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(itemHTML).join('')||'<div class="empty">עדיין אין משחקים. הוסף את הסשן הראשון שלך.</div>';drawChart()}
+function setMetric(id,n){$(id).textContent=signed(n);$(id).className='metric '+(n>=0?'positive':'negative')}
+function drawChart(){let cv=$('profitChart'),ctx=cv.getContext('2d'),w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);let data=sessions.slice().sort((a,b)=>a.date.localeCompare(b.date));if(!data.length){$('chartEmpty').classList.remove('hidden');return}$('chartEmpty').classList.add('hidden');let run=0,pts=data.map(s=>(run+=s.profit));let min=Math.min(0,...pts),max=Math.max(0,...pts);if(min===max)max=min+1;let pad=18;ctx.strokeStyle='#30414d';ctx.lineWidth=1;for(let i=0;i<4;i++){let y=pad+(h-pad*2)*i/3;ctx.beginPath();ctx.moveTo(5,y);ctx.lineTo(w-5,y);ctx.stroke()}let xy=pts.map((v,i)=>({x:pad+(w-pad*2)*(data.length===1?.5:i/(data.length-1)),y:h-pad-(v-min)/(max-min)*(h-pad*2)}));ctx.beginPath();xy.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#65d6a0';ctx.lineWidth=2.5;ctx.stroke();xy.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fillStyle='#65d6a0';ctx.fill()})}
+function renderHistory(){let f=val('filterType'),v=val('filterVenue'),q=(val('searchText')||'').toLowerCase(),from=val('filterFrom'),to=val('filterTo');let venues=[...new Set(sessions.map(s=>s.venue).filter(Boolean))];$('filterVenue').innerHTML='<option value="all">כל המקומות</option>'+venues.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');let arr=sessions.filter(s=>(f==='all'||s.type===f)&&(v==='all'||s.venue===v)&&(!from||s.date>=from)&&(!to||s.date<=to)&&(`${s.name} ${s.venue} ${s.blinds}`.toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));$('historyCount').textContent=arr.length+' משחקים';$('historyList').innerHTML=arr.map(itemHTML).join('')||'<div class="empty">לא נמצאו משחקים לפי הסינון.</div>'}
+function renderNotes(){let linked=sessions.map(s=>`<option value="${s.id}">${esc(s.date+' · '+(s.name||s.venue||'משחק'))}</option>`).join('');$('linkedSession').innerHTML='<option value="">ללא קישור</option>'+linked;let all=[...notes];sessions.filter(s=>s.note).forEach(s=>all.push({id:'session-'+s.id,date:s.date,category:'הערה מסשן',text:s.note,sessionId:s.id}));all.sort((a,b)=>b.date.localeCompare(a.date));$('notesList').innerHTML=all.map(n=>{let s=sessions.find(x=>x.id===n.sessionId);return `<div class="item note"><div class="itemtop"><span class="tag">${esc(n.category)}</span><span class="sub">${esc(n.date)}</span></div><p style="line-height:1.5">${esc(n.text)}</p>${s?`<div class="itemmeta">מקושר: ${esc(s.name||s.venue||'משחק')}</div>`:''}${!String(n.id).startsWith('session-')?`<button class="btn danger small" onclick="deleteNote('${n.id}')">מחק תובנה</button>`:''}</div>`}).join('')||'<div class="empty">כאן יופיעו התובנות שלך.</div>'}
+$('noteForm').addEventListener('submit',e=>{e.preventDefault();notes.push({id:crypto.randomUUID(),date:val('noteDate'),category:val('noteCategory'),sessionId:val('linkedSession'),text:val('noteText').trim()});save();e.target.reset();$('noteDate').value=new Date().toISOString().slice(0,10);renderNotes();alert('התובנה נשמרה')});
+function editNoteFor(id){$('linkedSession').value=id;showView('notes');$('linkedSession').value=id;$('noteText').focus()}
+function editSession(id){let s=sessions.find(x=>x.id===id);if(!s)return;editingId=id;setType(s.type);$('date').value=s.date||'';$('venue').value=s.venue||'';$('gameName').value=s.name||'';$('sessionNote').value=s.note||'';if(s.type==='tournament'){$('buyin').value=s.buyin??0;$('entries').value=s.entries??1;$('prize').value=s.prize??0;$('place').value=s.place||'';$('players').value=s.players??0}else{$('blinds').value=s.blinds||'1/2';$('cashBuyin').value=s.buyin??0;$('cashout').value=s.cashout??0;$('hours').value=s.hours??0} $('formHeading').textContent='עריכת משחק';$('submitSession').textContent='שמור שינויים';$('cancelEdit').classList.remove('hidden');updateCalc();showView('add')}
+function cancelEdit(){editingId=null;$('sessionForm').reset();setType('tournament');resetForm();$('formHeading').textContent='הוספת משחק';$('submitSession').textContent='שמור משחק';$('cancelEdit').classList.add('hidden')}
+function deleteSession(id){if(!confirm('למחוק את המשחק?'))return;sessions=sessions.filter(s=>s.id!==id);notes=notes.filter(n=>n.sessionId!==id);save();renderAll()}
+function deleteNote(id){if(!confirm('למחוק את התובנה?'))return;notes=notes.filter(n=>n.id!==id);save();renderNotes()}
+function renderAll(){renderHome();renderHistory();renderNotes()}
+function exportData(){let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),sessions,notes,settings:{bb:Number($('bbValue').value)||2}},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='poker-performance-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.sessions)||!Array.isArray(d.notes))throw Error();if(!confirm('ייבוא יחליף את הנתונים הקיימים. להמשיך?'))return;sessions=d.sessions;notes=d.notes;save();if(d.settings){$('bbValue').value=d.settings.bb||2;saveSettings()}renderAll();alert('הגיבוי שוחזר בהצלחה')}catch(err){alert('קובץ גיבוי לא תקין')}};r.readAsText(file);e.target.value=''}
+function clearData(){if(!confirm('למחוק לצמיתות את כל המשחקים והתובנות מהמכשיר? מומלץ לייצא גיבוי קודם.'))return;sessions=[];notes=[];save();renderAll();alert('הנתונים נמחקו')}
+function saveSettings(){localStorage.setItem(SETTINGS,JSON.stringify({bb:Number($('bbValue').value)||2}));alert('ההגדרות נשמרו')}
+function renderInit(){load();$('date').value=new Date().toISOString().slice(0,10);$('noteDate').value=new Date().toISOString().slice(0,10);renderAll()}
+window.addEventListener('resize',drawChart);renderInit();
+</script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body></html>
